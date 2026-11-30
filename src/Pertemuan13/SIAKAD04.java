@@ -29,5 +29,6 @@ public class SIAKAD04 {
             }
             System.out.println("Mata kuliah "+(j+1)+": "+totalPerMatkul/nilai.length);
         }
+        alden.close();
     }
 }
