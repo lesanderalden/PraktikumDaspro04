@@ -7,7 +7,7 @@ public class Kafe04 {
     }
 
     public static void main(String[] args) {
-        Menu("Andi", true);
+        Menu("Budi", false);
         System.out.println("Jumlah menu: "+jumlahMenu());
     }
 
