@@ -11,21 +11,25 @@ public class HitungBalok04 {
         return volume;
     }
 
+    public static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+    }
+
     public static void main(String[] args) {
         Scanner alden = new Scanner(System.in);
-        int p, l, t, L, vol;
-        System.out.print("Masukkan panjang: ");
-        p = alden.nextInt();
-        System.out.print("Masukkan lebar: ");
-        l = alden.nextInt();
-        System.out.print("Masukkan tinggi: ");
-        t = alden.nextInt();
 
-        L = hitungLuas(p, l);
-        System.out.println("Luas persegi panjang adalah "+L);
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("=== Balok " + i + " ===");
+            System.out.print("Masukkan panjang: ");
+            int p = alden.nextInt();
+            System.out.print("Masukkan lebar: ");
+            int l = alden.nextInt();
+            System.out.print("Masukkan tinggi: ");
+            int t = alden.nextInt();
 
-        vol = hitungVolume(t, p, l);
-        System.out.println("Volume balok adalah "+vol);
+            System.out.println("Luas permukaan balok adalah " + hitungLuasPermukaanBalok(p, l, t));
+            System.out.println("Volume balok adalah " + hitungVolume(t, p, l));
+        }
         alden.close();
     }
 }
