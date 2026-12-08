@@ -13,8 +13,7 @@ public class Kafe04 {
         int pilihanMenu = alden.nextInt();
         System.out.print("Masukkan jumlah item yang ingin dipesan: ");
         int banyakItem = alden.nextInt();
-        int totalBayar = hitungTotalHarga04(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan Anda: Rp"+totalBayar);
+        System.out.println("Total harga untuk pesanan Anda: Rp" +hitungTotalHarga04(pilihanMenu, banyakItem));
         alden.close();
     }
 
