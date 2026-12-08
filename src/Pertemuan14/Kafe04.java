@@ -2,6 +2,24 @@ package Pertemuan14;
 import java.util.Scanner;
 public class Kafe04 {
 
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+    int persen = 0;
+
+    if (kodePromo.equals("DISKON50")) {
+        persen = 50;
+    } else if (kodePromo.equals("DISKON30")) {
+        persen = 30;
+    } else {
+        System.out.println("Kode promo invalid");
+    }
+
+    if (isMember) {
+        persen += 10;
+    }
+
+    return (total * persen) / 100;
+}
+
     public static int jumlahMenu() {
         return 6;
     }
@@ -27,8 +45,15 @@ public class Kafe04 {
             totalBayar += subtotal;
             System.out.println("Subtotal: Rp" + subtotal);
         }
+        alden.nextLine();
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = alden.nextLine();
+        int diskon = hitungDiskon(totalBayar, kodePromo, true);
         System.out.println("=======================================");
         System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        System.out.println("Besar diskon: Rp"+diskon);
+        System.out.println("=======================================");
+        System.out.println("Total yang harus dibayar: Rp" + (totalBayar - diskon));
         alden.close();
     }
 
