@@ -8,30 +8,28 @@ public class Kafe04 {
 
     public static void main(String[] args) {
         Scanner alden = new Scanner(System.in);
-        String nama;
-        int lamaKunjung;
-        boolean isMember;
-
-        System.out.println("============ DATA PELANGGAN ============");
-        System.out.print("Masukkan nama pelanggan: ");
-        nama = alden.nextLine();
-        System.out.print("Status member (true/false): ");
-        isMember = alden.nextBoolean();
-        System.out.print("Lama berkunjung: ");
-        lamaKunjung = alden.nextInt();
-        Menu(nama, isMember, lamaKunjung);
+        Menu("Andi", true);
+        System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = alden.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = alden.nextInt();
+        int totalBayar = hitungTotalHarga04(pilihanMenu, banyakItem);
+        System.out.println("Total harga untuk pesanan Anda: Rp"+totalBayar);
         alden.close();
     }
 
-    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
+    public static int hitungTotalHarga04(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
+    }
+
+    public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, "+namaPelanggan+"!");
 
         System.out.println("========================================");
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
-        if (jamKunjung >= 14 && jamKunjung <= 16) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
         }
 
         System.out.println("============ MENU RESTO KAFE ============");
